@@ -1,0 +1,4 @@
+<span id="ann-state-{{ a.pk }}" class="d-inline-flex align-items-center gap-1">
+  {% if a.is_published %}<span class="badge text-bg-success">Published</span>{% else %}<span class="badge text-bg-secondary">Draft</span>{% endif %}
+  <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:announcement_toggle' a.pk %}" hx-target="#ann-state-{{ a.pk }}" hx-swap="outerHTML">{% if a.is_published %}Unpublish{% else %}Publish{% endif %}</button>
+</span>

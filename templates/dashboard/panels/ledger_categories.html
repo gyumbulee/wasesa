@@ -1,0 +1,8 @@
+{% load humanize %}
+{% for r in data.rows %}
+<div class="mb-3">
+  <div class="d-flex justify-content-between small mb-1"><span>{{ r.category }}</span><span class="fw-semibold">&#8358;{{ r.total|floatformat:"0"|intcomma }}</span></div>
+  <div class="bar-track" role="img" aria-label="{{ r.category }}"><div class="bar-fill" style="width:{{ r.pct }}%"></div></div>
+</div>
+{% empty %}<p class="text-secondary mb-0">No expenditure recorded.</p>{% endfor %}
+{% if data.sample %}<p class="small mb-0">{% include "partials/sample_badge.html" with label="Sample figures" %}</p>{% endif %}

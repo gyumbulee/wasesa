@@ -1,0 +1,22 @@
+<div id="news-results" aria-live="polite">
+  <p class="small text-secondary mb-3">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }}</p>
+  <div class="row g-4">
+    {% for a in page %}<div class="col-md-6 col-lg-4">{% include "announcements/_card.html" %}</div>
+    {% empty %}
+      <div class="col-12"><div class="placeholder-box text-center py-5">Nothing matches your search. Try another keyword or category.</div></div>
+    {% endfor %}
+  </div>
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="mt-4" aria-label="News pages">
+    <ul class="pagination justify-content-center">
+      {% if page.has_previous %}
+        <li class="page-item"><a class="page-link" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}" hx-get="{% url 'announcements:list' %}?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}" hx-target="#news-results" hx-swap="outerHTML" hx-push-url="true">Previous</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">Page {{ page.number }} of {{ page.paginator.num_pages }}</span></li>
+      {% if page.has_next %}
+        <li class="page-item"><a class="page-link" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}" hx-get="{% url 'announcements:list' %}?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}" hx-target="#news-results" hx-swap="outerHTML" hx-push-url="true">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>

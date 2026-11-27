@@ -1,0 +1,8 @@
+{% load humanize %}
+{% for r in data.records %}
+<div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+  <div><div class="fw-semibold">{{ r.member.full_name }}{% if r.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">{{ r.label }}</div></div>
+  <div class="fw-semibold text-danger">&#8358;{{ r.outstanding|floatformat:"0"|intcomma }}</div>
+</div>
+{% empty %}<p class="text-secondary mb-0">No outstanding balances.</p>{% endfor %}
+<a class="btn btn-sm btn-outline-primary mt-3" href="{% url 'portal:levies' %}?state=outstanding">View all{% if data.total > 6 %} ({{ data.total }}){% endif %}</a>

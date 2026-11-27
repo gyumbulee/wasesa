@@ -1,0 +1,7 @@
+{% for e in data.entries %}
+<div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+  <div><div class="fw-semibold">{{ e.title }}</div><div class="small text-secondary">{{ e.start_date|date:"j M Y" }}{% if e.end_date and e.end_date != e.start_date %} to {{ e.end_date|date:"j M Y" }}{% endif %}</div></div>
+  {% if e.status == "completed" %}<span class="badge text-bg-secondary">Completed</span>{% elif e.status == "ongoing" %}<span class="badge text-bg-success">Ongoing</span>{% else %}<span class="badge text-bg-warning">Upcoming</span>{% endif %}
+</div>
+{% empty %}<p class="text-secondary mb-0">No timetable entries.</p>{% endfor %}
+<p class="small text-secondary mt-3 mb-0">Timetable entries are edited in the Django admin under the election record.</p>

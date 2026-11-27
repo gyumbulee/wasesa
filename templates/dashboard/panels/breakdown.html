@@ -1,0 +1,7 @@
+{% for r in data.rows %}
+<div class="mb-3">
+  <div class="d-flex justify-content-between small mb-1"><span>{{ r.label }}</span><span class="fw-semibold">{{ r.n }}</span></div>
+  <div class="bar-track" role="img" aria-label="{{ r.label }}: {{ r.n }}"><div class="bar-fill" style="width:{{ r.pct }}%"></div></div>
+</div>
+{% endfor %}
+{% if data.sample %}<p class="small mb-0">{% include "partials/sample_badge.html" with label="Sample data" %}</p>{% endif %}

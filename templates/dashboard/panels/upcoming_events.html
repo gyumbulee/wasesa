@@ -1,0 +1,7 @@
+{% for e in data.events %}
+<div class="d-flex gap-3 py-2 border-bottom align-items-center">
+  <span class="date-chip" aria-hidden="true"><span class="d">{{ e.start|date:"j" }}</span><span class="m">{{ e.start|date:"M" }}</span></span>
+  <div><a class="fw-semibold text-decoration-none" href="{% url 'portal:event_edit' e.pk %}">{{ e.title }}</a><div class="small text-secondary">{{ e.get_kind_display }} &middot; {{ e.venue|default:"Venue to be confirmed" }}</div></div>
+</div>
+{% empty %}<p class="text-secondary mb-0">No upcoming events.</p>{% endfor %}
+<a class="btn btn-sm btn-outline-primary mt-3" href="{% url 'portal:events' %}">Manage events</a>

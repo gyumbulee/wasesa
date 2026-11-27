@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container position-relative">
+    <div class="eyebrow text-gold mb-3 reveal">Wase Students Association</div>
+    <h1 class="reveal reveal-2">One voice for Wase students, wherever they study.</h1>
+    <p class="lead mt-3 reveal reveal-3">{{ SITE_NAME }} unites students from Wase Local Government Area, Plateau State, across Nigerian higher institutions, and welcomes graduates and former students.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4 reveal reveal-3">
+      <a href="{% url 'membership:index' %}" class="btn btn-gold btn-lg">Become a member</a>
+      <a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg">About WASESA</a>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" style="margin-top:-3rem;position:relative;z-index:2">
+  <div class="container">
+    <div class="row g-3">
+      {% for link in quick_links %}
+      <div class="col-6 col-lg-3">
+        <a class="card-w quick-link" href="{% url link.url %}">
+          <span class="icon-chip"><i class="bi {{ link.icon }}"></i></span>
+          <h5>{{ link.title }}</h5>
+          <p>{{ link.text }}</p>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row gy-4 gx-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow">Welcome</div>
+        <h2 class="section-title">A home for every Wase student</h2>
+        <div class="placeholder-box mt-3">
+          <span class="badge badge-sample rounded-pill mb-2">Placeholder</span>
+          <p class="mb-0">The official welcome message from the association's leadership will appear here once supplied. This text is a placeholder and does not represent an official statement.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="eyebrow">Who we serve</div>
+        <div class="row g-3 mt-1">
+          {% for h in highlights %}
+          <div class="col-12">
+            <div class="card-w hoverable p-3 d-flex gap-3 align-items-start">
+              <span class="icon-chip flex-shrink-0"><i class="bi {{ h.icon }}"></i></span>
+              <div><h5 class="mb-1">{{ h.title }}</h5><p class="mb-0 text-secondary small">{{ h.text }}</p></div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section bg-navy-soft">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div><div class="eyebrow">Latest</div><h2 class="section-title mb-0">News &amp; Announcements</h2></div>
+      <a href="{% url 'announcements:list' %}" class="btn btn-outline-primary btn-sm">View all</a>
+    </div>
+    <div class="row g-4">
+      {% for a in latest_news %}<div class="col-md-4">{% include "announcements/_card.html" %}</div>
+      {% empty %}<div class="col-12"><div class="placeholder-box">No announcements have been published yet.</div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div><div class="eyebrow">Coming up</div><h2 class="section-title mb-0">Upcoming Events</h2></div>
+      <a href="{% url 'events:list' %}" class="btn btn-outline-primary btn-sm">All events</a>
+    </div>
+    <div class="row g-4">
+      {% for e in upcoming_events %}<div class="col-lg-6">{% include "events/_card.html" %}</div>
+      {% empty %}<div class="col-12"><div class="placeholder-box">No upcoming events are scheduled right now.</div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

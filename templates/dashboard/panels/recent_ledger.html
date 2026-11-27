@@ -1,0 +1,8 @@
+{% load humanize %}
+{% for e in data.entries %}
+<div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+  <div><div class="fw-semibold">{{ e.category }}{% if e.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">{{ e.date|date:"j M Y" }} &middot; {{ e.description|default:"No description" }}</div></div>
+  <div class="fw-semibold {% if e.kind == 'income' %}text-success{% else %}text-danger{% endif %}">{% if e.kind == 'income' %}+{% else %}&minus;{% endif %}&#8358;{{ e.amount|floatformat:"0"|intcomma }}</div>
+</div>
+{% empty %}<p class="text-secondary mb-0">No entries yet.</p>{% endfor %}
+<div class="d-flex gap-2 mt-3"><a class="btn btn-sm btn-navy" href="{% url 'portal:ledger_new' %}"><i class="bi bi-plus-lg me-1"></i>New entry</a><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:ledger' %}">Open ledger</a></div>

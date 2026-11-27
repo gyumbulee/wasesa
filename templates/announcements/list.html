@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}News & Announcements{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="News & Announcements" title="News & Announcements" subtitle="Association news, notices and official updates." %}
+<section class="section">
+  <div class="container">
+    <form action="{% url 'announcements:list' %}" method="get" class="mb-4"
+          hx-get="{% url 'announcements:list' %}" hx-target="#news-results" hx-swap="outerHTML" hx-push-url="true"
+          hx-trigger="change, keyup changed delay:300ms from:#q, submit">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-7">
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            <input type="radio" class="btn-check" name="category" id="cat-all" value="" {% if not category %}checked{% endif %}>
+            <label class="btn btn-outline-primary btn-sm rounded-pill" for="cat-all">All</label>
+            {% for value, label in categories %}
+              <input type="radio" class="btn-check" name="category" id="cat-{{ value }}" value="{{ value }}" {% if category == value %}checked{% endif %}>
+              <label class="btn btn-outline-primary btn-sm rounded-pill" for="cat-{{ value }}">{{ label }}</label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <label for="q" class="visually-hidden">Search news</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" id="q" name="q" value="{{ q }}" placeholder="Search news and notices" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </form>
+    {% include "announcements/_results.html" %}
+  </div>
+</section>
+{% endblock %}

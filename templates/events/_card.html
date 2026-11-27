@@ -1,0 +1,12 @@
+<a class="card-w text-decoration-none d-flex gap-3 p-4" href="{{ e.get_absolute_url }}">
+  <span class="date-chip flex-shrink-0" aria-hidden="true"><span class="d">{{ e.start|date:"j" }}</span><span class="m">{{ e.start|date:"M" }}</span></span>
+  <div class="min-w-0">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+      <span class="badge text-bg-primary rounded-pill">{{ e.get_kind_display }}</span>
+      {% if e.is_demo %}{% include "partials/sample_badge.html" %}{% endif %}
+    </div>
+    <h3 class="h5 text-navy mb-1">{{ e.title }}</h3>
+    <p class="text-secondary small mb-2">{{ e.summary }}</p>
+    <div class="small text-secondary"><i class="bi bi-geo-alt me-1"></i>{{ e.venue|default:"Venue to be confirmed" }} &middot; {{ e.start|date:"j M Y, g:i A" }}</div>
+  </div>
+</a>

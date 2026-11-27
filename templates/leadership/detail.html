@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ officer.position }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Leadership" title=officer.position subtitle=officer.name %}
+<section class="section">
+  <div class="container">
+    <a href="{% url 'leadership:list' %}" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> All officers</a>
+    <div class="row gy-4 gx-lg-5 mt-1">
+      <div class="col-md-4 text-center">
+        {% if officer.photo %}
+          <img src="{{ officer.photo.url }}" alt="Photograph of {{ officer.name }}" class="img-fluid rounded-4 shadow-sm">
+        {% else %}
+          <span class="rounded-circle bg-navy text-gold display-font" style="display:inline-grid;place-items:center;width:180px;height:180px;font-size:3.2rem;border:4px solid var(--w-gold)" aria-hidden="true">{{ officer.initials }}</span>
+        {% endif %}
+        <h2 class="h4 mt-3 mb-1">{{ officer.name }}</h2>
+        <div class="eyebrow">{{ officer.position }}</div>
+        {% if officer.is_demo %}<div class="mt-2">{% include "partials/sample_badge.html" with label="Placeholder profile" %}</div>{% endif %}
+        {% if officer.email or officer.phone %}
+        <ul class="list-unstyled small mt-3 text-start d-inline-block">
+          {% if officer.email %}<li><i class="bi bi-envelope me-2"></i><a href="mailto:{{ officer.email }}">{{ officer.email }}</a></li>{% endif %}
+          {% if officer.phone %}<li><i class="bi bi-telephone me-2"></i>{{ officer.phone }}</li>{% endif %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="col-md-8">
+        <h3 class="h4">Portfolio</h3>
+        <p>{{ officer.portfolio|default:"Portfolio details will be added once confirmed."|linebreaksbr }}</p>
+        <h3 class="h4 mt-4">Profile</h3>
+        <p>{{ officer.bio|default:"Biography will be added once supplied."|linebreaksbr }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

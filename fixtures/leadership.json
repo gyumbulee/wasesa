@@ -1,0 +1,155 @@
+[
+  {
+    "model": "leadership.officer",
+    "pk": 1,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "President",
+      "slug": "president",
+      "tier": "executive",
+      "portfolio": "Provides overall leadership, chairs executive meetings and represents the association.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 10,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 2,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "Vice President",
+      "slug": "vice-president",
+      "tier": "executive",
+      "portfolio": "Deputises for the President and coordinates special assignments.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 20,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 3,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "General Secretary",
+      "slug": "general-secretary",
+      "tier": "executive",
+      "portfolio": "Keeps records and minutes, and manages official correspondence.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 30,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 4,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "Assistant Secretary",
+      "slug": "assistant-secretary",
+      "tier": "executive",
+      "portfolio": "Supports the General Secretary in records and correspondence.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 40,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 5,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "Treasurer",
+      "slug": "treasurer",
+      "tier": "executive",
+      "portfolio": "Custodian of association funds and financial records.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 50,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 6,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "Financial Secretary",
+      "slug": "financial-secretary",
+      "tier": "executive",
+      "portfolio": "Records dues, levies and other income.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 60,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 7,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "PRO",
+      "slug": "pro",
+      "tier": "executive",
+      "portfolio": "Manages publicity, media relations and official communication.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 70,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 8,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "Welfare Director",
+      "slug": "welfare-director",
+      "tier": "executive",
+      "portfolio": "Coordinates members' welfare and support programmes.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 80,
+      "is_active": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "leadership.officer",
+    "pk": 9,
+    "fields": {
+      "name": "Name to be confirmed",
+      "position": "Social Director",
+      "slug": "social-director",
+      "tier": "executive",
+      "portfolio": "Plans social programmes and member engagement events.\n\n(Sample description. The official portfolio will be confirmed by the association.)",
+      "bio": "Biography to be supplied. This is a placeholder profile and not an official record.",
+      "email": "",
+      "phone": "",
+      "order": 90,
+      "is_active": true,
+      "is_demo": true
+    }
+  }
+]

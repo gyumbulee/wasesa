@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Welcome, {{ user.get_username }}</h1>
+<p class="text-secondary">Choose a workspace for your role, or manage members, announcements and events.</p>
+<div class="row g-4 mb-4">
+  {% for p in panels %}
+    {% if p.wide %}<div class="col-12">{% include p.template with data=p.data %}</div>
+    {% else %}<div class="col-lg-6">{% include "dashboard/panels/_wrap.html" %}</div>{% endif %}
+  {% endfor %}
+</div>
+<h2 class="h5 mb-3">Workspaces</h2>
+<div class="row g-3">
+  {% for w in workspaces %}
+  <div class="col-sm-6 col-xl-4">
+    {% if w.ready %}<a class="ws-card" href="{% url 'portal:workspace' w.key %}">{% else %}<div class="ws-card disabled">{% endif %}
+      <div class="d-flex gap-3 align-items-start"><span class="icon-chip flex-shrink-0"><i class="bi {{ w.icon }}"></i></span>
+        <div><div class="fw-semibold text-navy">{{ w.label }}{% if not w.ready %} <span class="badge text-bg-light">Next build</span>{% endif %}</div><div class="small text-secondary">{{ w.blurb }}</div></div></div>
+    {% if w.ready %}</a>{% else %}</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

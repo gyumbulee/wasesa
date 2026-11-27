@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Section" title=page_title subtitle=blurb %}
+<section class="section">
+  <div class="container text-center" style="max-width:640px">
+    <span class="icon-chip mb-3"><i class="bi {{ icon }}"></i></span>
+    <h2 class="h3">This section is being built</h2>
+    <p class="text-secondary">It will be delivered in a later build step. Navigation and layout are already in place.</p>
+    <a href="{% url 'core:home' %}" class="btn btn-navy">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

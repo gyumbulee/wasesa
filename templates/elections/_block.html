@@ -1,0 +1,23 @@
+<div id="elcom-block">
+  <ul class="nav nav-pills flex-nowrap overflow-auto pb-2 mb-4 gap-1" role="tablist" aria-label="ELCOM sections">
+    {% for key, label, icon in tabs %}
+    <li class="nav-item" role="presentation">
+      <a class="nav-link text-nowrap{% if key == tab %} active bg-navy{% endif %}" href="{% url 'elcom:tab' key %}"
+         hx-get="{% url 'elcom:tab' key %}" hx-target="#elcom-block" hx-swap="outerHTML" hx-push-url="true"
+         {% if key == tab %}aria-current="page"{% endif %}><i class="bi {{ icon }} me-1"></i>{{ label }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  {% if election %}
+    {% if election.is_demo %}
+    <div class="placeholder-box small mb-4"><span class="badge badge-sample rounded-pill me-1">Sample data</span>
+      Everything in ELCOM is demonstration content. No real committee, candidates, timetable or results are shown.</div>
+    {% endif %}
+    {% include panel_template %}
+  {% elif tab == "guidelines" %}
+    {% include panel_template %}
+  {% else %}
+    <div class="placeholder-box text-center py-5">No election has been set up yet.</div>
+  {% endif %}
+</div>

@@ -1,0 +1,16 @@
+<h2 class="h3 mb-3">Election Timetable</h2>
+<ol class="list-unstyled">
+  {% for e in entries %}
+  <li class="card-w p-3 mb-3 d-flex flex-wrap gap-3 align-items-center">
+    <span class="date-chip" aria-hidden="true"><span class="d">{{ e.start_date|date:"j" }}</span><span class="m">{{ e.start_date|date:"M Y" }}</span></span>
+    <div class="flex-grow-1">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+        <span class="badge text-bg-primary rounded-pill">{{ e.get_stage_display }}</span>
+        {% if e.status == "completed" %}<span class="badge text-bg-secondary rounded-pill">Completed</span>{% elif e.status == "ongoing" %}<span class="badge text-bg-success rounded-pill">Ongoing</span>{% else %}<span class="badge text-bg-warning rounded-pill">Upcoming</span>{% endif %}
+      </div>
+      <h3 class="h6 mb-1">{{ e.title }}</h3>
+      <div class="small text-secondary">{{ e.start_date|date:"j M Y" }}{% if e.end_date and e.end_date != e.start_date %} to {{ e.end_date|date:"j M Y" }}{% endif %}{% if e.description %} &middot; {{ e.description }}{% endif %}</div>
+    </div>
+  </li>
+  {% empty %}<div class="placeholder-box">The timetable has not been published yet.</div>{% endfor %}
+</ol>

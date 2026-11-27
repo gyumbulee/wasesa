@@ -1,0 +1,19 @@
+{% load humanize %}{% url 'portal:ledger' as list_url %}
+<div id="ledger-results" aria-live="polite">
+  <p class="small text-secondary mb-2">{{ page.paginator.count }} entr{{ page.paginator.count|pluralize:"y,ies" }}{% if sample %} &middot; {% include "partials/sample_badge.html" with label="Sample figures" %}{% endif %}</p>
+  <div class="panel-card"><div class="table-responsive">
+    <table class="table table-portal table-hover mb-0">
+      <thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-end">Amount</th><th></th></tr></thead>
+      <tbody>
+      {% for e in page %}
+        <tr><td class="text-nowrap">{{ e.date|date:"j M Y" }}</td>
+        <td><span class="fw-semibold">{{ e.category }}</span>{% if e.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</td>
+        <td class="text-secondary">{{ e.description }}</td>
+        <td class="text-end fw-semibold {% if e.kind == 'income' %}text-success{% else %}text-danger{% endif %}">{% if e.kind == 'income' %}+{% else %}&minus;{% endif %}&#8358;{{ e.amount|floatformat:"2"|intcomma }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:ledger_edit' e.pk %}">Edit</a></td></tr>
+      {% empty %}<tr><td colspan="5" class="text-center text-secondary py-4">No entries match your filters.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div></div>
+  {% include "dashboard/_pager.html" with target="#ledger-results" %}
+</div>

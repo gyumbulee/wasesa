@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block meta_description %}{{ item.summary }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow=item.get_category_display title=item.title subtitle=item.summary %}
+<section class="section">
+  <div class="container" style="max-width:820px">
+    <a href="{% url 'announcements:list' %}" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> All news</a>
+    <div class="d-flex flex-wrap gap-2 align-items-center my-3">
+      <span class="small text-secondary"><i class="bi bi-calendar3 me-1"></i>{{ item.published_at|date:"j F Y" }}</span>
+      {% if item.is_demo %}{% include "partials/sample_badge.html" with label="Sample content" %}{% endif %}
+    </div>
+    {% if item.image %}<img src="{{ item.image.url }}" alt="" class="img-fluid rounded-4 mb-4">{% endif %}
+    <article class="fs-5" style="line-height:1.8">{{ item.body|linebreaks }}</article>
+    {% if related %}
+    <hr class="my-5">
+    <h2 class="h4 mb-3">More {{ item.get_category_display|lower }}</h2>
+    <div class="row g-3">{% for a in related %}<div class="col-md-4">{% include "announcements/_card.html" %}</div>{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

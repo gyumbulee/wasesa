@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="About" title="About WASESA" subtitle="History, mission, vision, objectives and constitution." %}
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for s in sections %}
+      <div class="col-md-6">
+        <div class="card-w p-4">
+          <span class="icon-chip mb-3"><i class="bi {{ s.icon }}"></i></span>
+          <h3 class="h4">{{ s.title }}</h3>
+          <div class="placeholder-box mt-2"><span class="badge badge-sample rounded-pill mb-2">Placeholder</span><p class="mb-0 small">{{ s.text }}</p></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

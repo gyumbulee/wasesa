@@ -1,0 +1,290 @@
+[
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 1,
+    "fields": {
+      "date": "2026-06-03",
+      "kind": "income",
+      "category": "Membership dues",
+      "description": "Sample entry for demonstration",
+      "amount": "18000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 2,
+    "fields": {
+      "date": "2026-07-04",
+      "kind": "income",
+      "category": "Convention registration",
+      "description": "Sample entry for demonstration",
+      "amount": "25000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 3,
+    "fields": {
+      "date": "2026-08-05",
+      "kind": "income",
+      "category": "Donation (sample)",
+      "description": "Sample entry for demonstration",
+      "amount": "12000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 4,
+    "fields": {
+      "date": "2026-09-06",
+      "kind": "income",
+      "category": "Membership dues",
+      "description": "Sample entry for demonstration",
+      "amount": "21000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 5,
+    "fields": {
+      "date": "2026-10-07",
+      "kind": "income",
+      "category": "Fundraising (sample)",
+      "description": "Sample entry for demonstration",
+      "amount": "30000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 6,
+    "fields": {
+      "date": "2026-06-10",
+      "kind": "expense",
+      "category": "Meeting logistics",
+      "description": "Sample entry for demonstration",
+      "amount": "9000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 7,
+    "fields": {
+      "date": "2026-07-11",
+      "kind": "expense",
+      "category": "Publicity",
+      "description": "Sample entry for demonstration",
+      "amount": "6500.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 8,
+    "fields": {
+      "date": "2026-08-12",
+      "kind": "expense",
+      "category": "Convention costs",
+      "description": "Sample entry for demonstration",
+      "amount": "22000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 9,
+    "fields": {
+      "date": "2026-09-13",
+      "kind": "expense",
+      "category": "Welfare support",
+      "description": "Sample entry for demonstration",
+      "amount": "8000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 10,
+    "fields": {
+      "date": "2026-10-14",
+      "kind": "expense",
+      "category": "Administration",
+      "description": "Sample entry for demonstration",
+      "amount": "4500.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 11,
+    "fields": {
+      "date": "2026-11-15",
+      "kind": "expense",
+      "category": "Publicity",
+      "description": "Sample entry for demonstration",
+      "amount": "3000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.ledgerentry",
+    "pk": 12,
+    "fields": {
+      "date": "2026-06-16",
+      "kind": "expense",
+      "category": "Social programme",
+      "description": "Sample entry for demonstration",
+      "amount": "11000.00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 1,
+    "fields": {
+      "member": 1,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "2000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 2,
+    "fields": {
+      "member": 2,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "1000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 3,
+    "fields": {
+      "member": 3,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "2000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 4,
+    "fields": {
+      "member": 4,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "0.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 5,
+    "fields": {
+      "member": 5,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "2000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 6,
+    "fields": {
+      "member": 6,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "1000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 7,
+    "fields": {
+      "member": 7,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "2000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 8,
+    "fields": {
+      "member": 8,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "0.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 9,
+    "fields": {
+      "member": 9,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "2000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 10,
+    "fields": {
+      "member": 10,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "1000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 11,
+    "fields": {
+      "member": 11,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "2000.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.levyrecord",
+    "pk": 12,
+    "fields": {
+      "member": 12,
+      "label": "Sample annual dues",
+      "amount_due": "2000.00",
+      "amount_received": "0.00",
+      "due_date": "2026-12-31",
+      "is_demo": true
+    }
+  }
+]

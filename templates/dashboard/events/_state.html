@@ -1,0 +1,4 @@
+<span id="evt-state-{{ e.pk }}" class="d-inline-flex align-items-center gap-1">
+  {% if e.is_published %}<span class="badge text-bg-success">Published</span>{% else %}<span class="badge text-bg-secondary">Draft</span>{% endif %}
+  <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:event_toggle' e.pk %}" hx-target="#evt-state-{{ e.pk }}" hx-swap="outerHTML">{% if e.is_published %}Unpublish{% else %}Publish{% endif %}</button>
+</span>

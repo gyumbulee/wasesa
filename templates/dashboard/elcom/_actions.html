@@ -1,0 +1,9 @@
+<span id="cand-actions-{{ c.pk }}" class="d-inline-flex flex-wrap align-items-center gap-1">
+  {% if c.screening_status == "cleared" %}<span class="badge text-bg-success">Cleared</span>{% elif c.screening_status == "not_cleared" %}<span class="badge text-bg-secondary">Not cleared</span>{% else %}<span class="badge text-bg-warning">Pending</span>{% endif %}
+  {% if c.screening_status == "pending" %}
+    <button type="button" class="btn btn-sm btn-success" hx-post="{% url 'portal:candidate_screening' c.pk %}" hx-vals='{"status":"cleared"}' hx-target="#cand-actions-{{ c.pk }}" hx-swap="outerHTML" aria-label="Clear {{ c.name }}"><i class="bi bi-check-lg"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-danger" hx-post="{% url 'portal:candidate_screening' c.pk %}" hx-vals='{"status":"not_cleared"}' hx-target="#cand-actions-{{ c.pk }}" hx-swap="outerHTML" aria-label="Do not clear {{ c.name }}"><i class="bi bi-x-lg"></i></button>
+  {% else %}
+    <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:candidate_screening' c.pk %}" hx-vals='{"status":"pending"}' hx-target="#cand-actions-{{ c.pk }}" hx-swap="outerHTML">Reset</button>
+  {% endif %}
+</span>

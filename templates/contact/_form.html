@@ -1,0 +1,11 @@
+<div id="contact-form-wrap">
+  {% if sent %}
+    <div class="alert alert-success d-flex gap-2" role="status"><i class="bi bi-check-circle-fill"></i><div><strong>Message sent.</strong> Thank you for contacting WASESA.</div></div>
+  {% endif %}
+  <form method="post" action="{% url 'contact:index' %}" novalidate
+        hx-post="{% url 'contact:index' %}" hx-target="#contact-form-wrap" hx-swap="outerHTML">
+    {% csrf_token %}
+    {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+    <button type="submit" class="btn btn-navy btn-lg w-100">Send message <span class="spinner-border spinner-border-sm htmx-indicator ms-1" aria-hidden="true"></span></button>
+  </form>
+</div>

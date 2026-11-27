@@ -1,0 +1,130 @@
+[
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "Sample: General meeting",
+      "slug": "sample-1-meeting",
+      "kind": "meeting",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2026-12-12T10:00:00+01:00",
+      "end": "2026-12-12T13:00:00+01:00",
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Sample: Annual convention",
+      "slug": "sample-2-convention",
+      "kind": "convention",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2027-01-16T09:00:00+01:00",
+      "end": "2027-01-17T17:00:00+01:00",
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 3,
+    "fields": {
+      "title": "Sample: Leadership and career seminar",
+      "slug": "sample-3-seminar",
+      "kind": "seminar",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2027-02-06T10:00:00+01:00",
+      "end": "2027-02-06T14:00:00+01:00",
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 4,
+    "fields": {
+      "title": "Sample: Community outreach programme",
+      "slug": "sample-4-programme",
+      "kind": "programme",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2027-02-27T09:00:00+01:00",
+      "end": null,
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 5,
+    "fields": {
+      "title": "Sample: Executive meeting",
+      "slug": "sample-5-meeting",
+      "kind": "meeting",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2026-11-14T11:00:00+01:00",
+      "end": "2026-11-14T13:00:00+01:00",
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 6,
+    "fields": {
+      "title": "Sample: Orientation seminar for new members",
+      "slug": "sample-6-seminar",
+      "kind": "seminar",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2026-10-10T10:00:00+01:00",
+      "end": "2026-10-10T13:00:00+01:00",
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 7,
+    "fields": {
+      "title": "Sample: Welfare drive",
+      "slug": "sample-7-programme",
+      "kind": "programme",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2026-09-19T09:00:00+01:00",
+      "end": null,
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 8,
+    "fields": {
+      "title": "Sample: Mid-year convention",
+      "slug": "sample-8-convention",
+      "kind": "convention",
+      "summary": "A sample entry showing how this kind of activity will be listed.",
+      "description": "This is demonstration content. Real dates, venues and agendas will be published by the association's officers.\n\nVenue and programme details to be confirmed.",
+      "start": "2026-07-18T09:00:00+01:00",
+      "end": "2026-07-19T16:00:00+01:00",
+      "venue": "",
+      "is_published": true,
+      "is_demo": true
+    }
+  }
+]

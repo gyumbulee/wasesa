@@ -1,0 +1,7 @@
+{% for c in data.candidates %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 border-bottom">
+  <div><div class="fw-semibold">{{ c.name }}{% if c.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">{{ c.office.title }}</div></div>
+  {% include "dashboard/elcom/_actions.html" %}
+</div>
+{% empty %}<p class="text-secondary mb-0">No candidates are waiting for screening.</p>{% endfor %}
+<a class="btn btn-sm btn-outline-primary mt-3" href="{% url 'portal:elcom_candidates' %}">All candidates{% if data.total > 6 %} ({{ data.total }} pending){% endif %}</a>

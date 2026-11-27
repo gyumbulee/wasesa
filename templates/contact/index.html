@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact & Location{% endblock %}
+{% block extra_head %}{% if office_lat and office_lng %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Contact & Location" title="Contact & Location" subtitle="Get in touch with the association." %}
+<section class="section">
+  <div class="container">
+    <div class="row gy-4 gx-lg-5">
+      <div class="col-lg-5">
+        <h2 class="h3 mb-3">Contact details</h2>
+        <ul class="list-unstyled">
+          <li class="d-flex gap-3 mb-3"><span class="icon-chip"><i class="bi bi-telephone"></i></span><div><div class="fw-semibold">Phone</div>{% if CONTACT_PHONE %}<a href="tel:{{ CONTACT_PHONE }}">{{ CONTACT_PHONE }}</a>{% else %}<span class="text-secondary">To be confirmed</span>{% endif %}</div></li>
+          <li class="d-flex gap-3 mb-3"><span class="icon-chip"><i class="bi bi-envelope"></i></span><div><div class="fw-semibold">Email</div>{% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% else %}<span class="text-secondary">To be confirmed</span>{% endif %}</div></li>
+          <li class="d-flex gap-3 mb-3"><span class="icon-chip"><i class="bi bi-geo-alt"></i></span><div><div class="fw-semibold">Office</div>{% if CONTACT_ADDRESS %}{{ CONTACT_ADDRESS }}{% else %}<span class="text-secondary">To be confirmed</span>{% endif %}</div></li>
+        </ul>
+        <div class="fw-semibold mb-2">Social media</div>
+        {% if SOCIAL_LINKS %}
+          <div class="d-flex flex-wrap gap-2">{% for name, url in SOCIAL_LINKS.items %}<a class="btn btn-outline-primary btn-sm" href="{{ url }}" rel="noopener" target="_blank">{{ name }}</a>{% endfor %}</div>
+        {% else %}<span class="text-secondary small">Official accounts will be listed once confirmed.</span>{% endif %}
+        <div class="placeholder-box small mt-4"><span class="badge badge-sample rounded-pill me-1">Placeholder</span>Contact details are not yet official. Nothing here has been invented.</div>
+      </div>
+      <div class="col-lg-7">
+        <h2 class="h3 mb-3">Send us a message</h2>
+        <div class="card-w p-4">{% include "contact/_form.html" %}</div>
+        <p class="small text-secondary mt-2">We use your details only to reply. See our <a href="{% url 'core:privacy' %}">privacy notice</a>.</p>
+      </div>
+    </div>
+
+    <h2 class="h3 mt-5 mb-3">Find our office</h2>
+    {% if office_lat and office_lng %}
+      <div id="office-map" class="map-box" role="region" aria-label="Map showing the WASESA office" data-lat="{{ office_lat }}" data-lng="{{ office_lng }}"></div>
+      <p class="small text-secondary mt-2">Map data &copy; OpenStreetMap contributors.</p>
+    {% else %}
+      <div class="placeholder-box text-center py-5">
+        <span class="icon-chip mb-3"><i class="bi bi-map"></i></span>
+        <p class="mb-1 fw-semibold">The interactive map will appear here.</p>
+        <p class="small mb-0">The office pin is hidden until the association confirms the official office location.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}{% if office_lat and office_lng %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script>
+  (function () {
+    var el = document.getElementById('office-map');
+    var lat = parseFloat(el.dataset.lat), lng = parseFloat(el.dataset.lng);
+    L.Icon.Default.imagePath = "{% static 'vendor/leaflet/images/' %}";
+    var map = L.map(el).setView([lat, lng], 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    L.marker([lat, lng]).addTo(map).bindPopup('WASESA office');
+  })();
+</script>
+{% endif %}{% endblock %}

@@ -1,0 +1,137 @@
+[
+  {
+    "model": "announcements.announcement",
+    "pk": 1,
+    "fields": {
+      "title": "Sample: Welcome to the new WASESA website",
+      "slug": "sample-1-news",
+      "category": "news",
+      "summary": "A sample post showing how association news will appear.",
+      "body": "This is sample content created to demonstrate the News section. It is not an official WASESA announcement.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-23T09:00:00+01:00",
+      "is_pinned": true,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 2,
+    "fields": {
+      "title": "Sample: General meeting notice",
+      "slug": "sample-2-notice",
+      "category": "notice",
+      "summary": "A sample notice showing how meeting notices will be displayed.",
+      "body": "This is a sample notice. Real meeting dates, venues and agendas will be published here by the association's officers.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-22T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 3,
+    "fields": {
+      "title": "Sample: Official update from the executive",
+      "slug": "sample-3-official",
+      "category": "official",
+      "summary": "A sample of an official update from the executive council.",
+      "body": "This is a sample official update used for layout demonstration only.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-21T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 4,
+    "fields": {
+      "title": "Sample: Membership registration drive",
+      "slug": "sample-4-news",
+      "category": "news",
+      "summary": "A sample story about member registration for students, graduates and alumni.",
+      "body": "This is sample content. Registration details will be added once the association confirms its process.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-20T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 5,
+    "fields": {
+      "title": "Sample: Notice on committee screening",
+      "slug": "sample-5-notice",
+      "category": "notice",
+      "summary": "A sample notice relating to the electoral committee's screening exercise.",
+      "body": "This is a sample notice for demonstration. It does not describe a real screening exercise.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-19T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 6,
+    "fields": {
+      "title": "Sample: Community outreach recap",
+      "slug": "sample-6-news",
+      "category": "news",
+      "summary": "A sample recap of a community programme.",
+      "body": "This is sample content showing how past activities may be reported.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-18T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 7,
+    "fields": {
+      "title": "Sample: Convention planning update",
+      "slug": "sample-7-official",
+      "category": "official",
+      "summary": "A sample update on convention planning.",
+      "body": "This is a sample update. No real convention dates or venues are implied.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-17T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 8,
+    "fields": {
+      "title": "Sample: Executive meeting highlights",
+      "slug": "sample-8-news",
+      "category": "news",
+      "summary": "A sample summary of executive meeting highlights.",
+      "body": "This is sample content only.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-16T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "announcements.announcement",
+    "pk": 9,
+    "fields": {
+      "title": "Sample: Reminder on updating member records",
+      "slug": "sample-9-notice",
+      "category": "notice",
+      "summary": "A sample reminder encouraging members to keep their records current.",
+      "body": "This is a sample reminder used for layout demonstration.\n\nDemonstration data: replace before publishing officially.",
+      "published_at": "2026-11-15T09:00:00+01:00",
+      "is_pinned": false,
+      "is_published": true,
+      "is_demo": true
+    }
+  }
+]

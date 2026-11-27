@@ -1,0 +1,42 @@
+[
+  {
+    "model": "dashboard.activitylog",
+    "pk": 1,
+    "fields": {
+      "actor": "Sample officer",
+      "message": "Sample: published announcement 'Welcome to the new WASESA website'",
+      "created_at": "2026-11-21T10:00:00+01:00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.activitylog",
+    "pk": 2,
+    "fields": {
+      "actor": "Sample officer",
+      "message": "Sample: approved 3 membership registrations",
+      "created_at": "2026-11-22T10:00:00+01:00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.activitylog",
+    "pk": 3,
+    "fields": {
+      "actor": "Sample officer",
+      "message": "Sample: scheduled the general meeting",
+      "created_at": "2026-11-23T10:00:00+01:00",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "dashboard.activitylog",
+    "pk": 4,
+    "fields": {
+      "actor": "Sample officer",
+      "message": "Sample: updated the leadership page",
+      "created_at": "2026-11-24T10:00:00+01:00",
+      "is_demo": true
+    }
+  }
+]

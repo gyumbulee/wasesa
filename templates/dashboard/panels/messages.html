@@ -1,0 +1,4 @@
+{% for m in data.messages %}
+<div class="py-2 border-bottom"><div class="fw-semibold">{{ m.subject }}</div><div class="small text-secondary">{{ m.name }} &middot; {{ m.created_at|date:"j M Y" }}</div></div>
+{% empty %}<p class="text-secondary mb-0">No unread messages.</p>{% endfor %}
+<a class="btn btn-sm btn-outline-primary mt-3" href="{% url 'portal:inbox' %}">Open inbox{% if data.total %} ({{ data.total }}){% endif %}</a>

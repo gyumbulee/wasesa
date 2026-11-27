@@ -1,0 +1,9 @@
+<h2 class="h3 mb-3">Electoral Guidelines</h2>
+<div class="accordion" id="guidelines-acc">
+  {% for g in guidelines %}
+  <div class="accordion-item">
+    <h3 class="accordion-header"><button class="accordion-button{% if not forloop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#g{{ g.pk }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="g{{ g.pk }}">{{ g.title }}{% if g.is_demo %}<span class="badge badge-sample rounded-pill ms-2">Sample</span>{% endif %}</button></h3>
+    <div id="g{{ g.pk }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" data-bs-parent="#guidelines-acc"><div class="accordion-body">{{ g.body|linebreaks }}</div></div>
+  </div>
+  {% empty %}<div class="placeholder-box">Electoral guidelines will be published here once supplied.</div>{% endfor %}
+</div>

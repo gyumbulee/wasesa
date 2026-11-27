@@ -1,0 +1,10 @@
+<span id="trk-state-{{ i.pk }}" class="d-inline-flex flex-wrap align-items-center gap-1">
+  {% if i.status == "done" %}<span class="badge text-bg-success">Done</span>{% elif i.status == "in_progress" %}<span class="badge text-bg-primary">In progress</span>{% else %}<span class="badge text-bg-warning">Open</span>{% endif %}
+  {% if i.status == "open" %}
+    <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:tracker_status' i.area i.pk %}" hx-vals='{"status":"in_progress"}' hx-target="#trk-state-{{ i.pk }}" hx-swap="outerHTML">Start</button>
+  {% elif i.status == "in_progress" %}
+    <button type="button" class="btn btn-sm btn-success" hx-post="{% url 'portal:tracker_status' i.area i.pk %}" hx-vals='{"status":"done"}' hx-target="#trk-state-{{ i.pk }}" hx-swap="outerHTML">Complete</button>
+  {% else %}
+    <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:tracker_status' i.area i.pk %}" hx-vals='{"status":"open"}' hx-target="#trk-state-{{ i.pk }}" hx-swap="outerHTML">Reopen</button>
+  {% endif %}
+</span>

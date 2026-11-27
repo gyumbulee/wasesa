@@ -1,0 +1,7 @@
+{% for m in data.members %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 border-bottom">
+  <div><div class="fw-semibold">{{ m.full_name }}{% if m.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">{{ m.get_category_display }} &middot; {{ m.institution }}</div></div>
+  {% include "dashboard/members/_actions.html" %}
+</div>
+{% empty %}<p class="text-secondary mb-0">No registrations are waiting for review.</p>{% endfor %}
+<a class="btn btn-sm btn-outline-primary mt-3" href="{% url 'portal:members' %}?status=pending">Review all{% if data.total > 5 %} ({{ data.total }}){% endif %}</a>

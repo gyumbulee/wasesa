@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Privacy Notice{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Legal" title="Privacy Notice" subtitle="How WASESA handles personal information on this website." %}
+<section class="section">
+  <div class="container" style="max-width:820px">
+    <div class="alert alert-warning small" role="note"><strong>Draft notice.</strong> This text describes what this website currently does. WASESA's officers should review and confirm it, including the contact, retention and legal details marked "to be confirmed", before the site is used with real members.</div>
+
+    <h2 class="h4 mt-4">1. Who we are</h2>
+    <p>This website is operated by {{ SITE_FULL_NAME }} ({{ SITE_NAME }}). Official organisation details for data enquiries are to be confirmed{% if CONTACT_EMAIL %}; until then you can write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>{% endif %}.</p>
+
+    <h2 class="h4 mt-4">2. What we collect</h2>
+    <ul>
+      <li><strong>Membership registration:</strong> full name, email address, phone number (optional), membership category, institution, programme of study (optional), graduation year (where applicable) and ward or community (optional).</li>
+      <li><strong>Contact form:</strong> your name, email address, subject and message.</li>
+      <li><strong>Technical cookies:</strong> a session and a security (CSRF) cookie that the site needs to work. We do not use advertising or analytics cookies.</li>
+    </ul>
+
+    <h2 class="h4 mt-4">3. Why we collect it</h2>
+    <p>To process and confirm membership registrations, maintain membership records and reply to enquiries. We rely on the consent you give when you submit a form. We do not sell your information.</p>
+
+    <h2 class="h4 mt-4">4. Who can see it</h2>
+    <p>Only authorised association officers who administer membership and correspondence. Your details are not published on the public website. Public pages show only summary counts.</p>
+
+    <h2 class="h4 mt-4">5. Third-party services</h2>
+    <ul>
+      <li><strong>Fonts:</strong> typefaces are served from this website itself, so no font provider is contacted.</li>
+      <li><strong>Maps:</strong> where the office map is shown, map tiles are loaded from OpenStreetMap.</li>
+    </ul>
+
+    <h2 class="h4 mt-4">6. How long we keep it</h2>
+    <p>Retention periods are to be confirmed by the association.</p>
+
+    <h2 class="h4 mt-4">7. Your choices</h2>
+    <p>You may ask to see, correct or delete your information, or withdraw your consent, by contacting the association through the <a href="{% url 'contact:index' %}">contact page</a>.</p>
+
+    <h2 class="h4 mt-4">8. Security</h2>
+    <p>Access to member records is restricted to authorised officers and protected by login.</p>
+  </div>
+</section>
+{% endblock %}

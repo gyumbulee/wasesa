@@ -1,0 +1,3 @@
+{% for e in data.entries %}
+<div class="feed-item"><span class="feed-dot"></span><div><div>{{ e.message }}{% if e.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">{{ e.actor|default:"System" }} &middot; {{ e.created_at|date:"j M Y, g:i A" }}</div></div></div>
+{% empty %}<p class="text-secondary mb-0">No activity yet.</p>{% endfor %}

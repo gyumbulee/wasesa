@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Leadership{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Leadership" title="Executive Officers" subtitle="The officers who serve WASESA, their portfolios and profiles." %}
+<section class="section">
+  <div class="container">
+    <div class="placeholder-box mb-4 small">
+      <i class="bi bi-info-circle me-1"></i> Officer names and profiles below are <strong>placeholders</strong>. Official names, photographs and biographies will replace them once confirmed by the association.
+    </div>
+    <h2 class="h3 mb-3">Executive</h2>
+    <div class="row g-4">
+      {% for o in executives %}<div class="col-6 col-md-4 col-lg-3">{% include "leadership/_officer_card.html" %}</div>
+      {% empty %}<p class="text-secondary">No executive officers have been published yet.</p>{% endfor %}
+    </div>
+    {% if appointed %}
+    <h2 class="h3 mt-5 mb-3">Other appointed officers</h2>
+    <div class="row g-4">
+      {% for o in appointed %}<div class="col-6 col-md-4 col-lg-3">{% include "leadership/_officer_card.html" %}</div>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

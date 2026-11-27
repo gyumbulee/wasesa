@@ -1,0 +1,32 @@
+<footer class="site-footer mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <h6 class="mb-2">{{ SITE_FULL_NAME }}</h6>
+        <p class="mb-0 small">{{ SITE_TAGLINE }} WASESA represents students from Wase Local Government Area, Plateau State, in higher institutions across Nigeria, together with graduates and alumni.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="mb-2">Explore</h6>
+        <ul class="list-unstyled small mb-0">
+          {% for item in NAV_ITEMS %}<li class="mb-1"><a href="{% url item.url_name %}">{{ item.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h6 class="mb-2">Contact</h6>
+        {% if CONTACT_PHONE or CONTACT_EMAIL or CONTACT_ADDRESS %}
+        <ul class="list-unstyled small mb-0">
+          {% if CONTACT_PHONE %}<li><i class="bi bi-telephone me-2"></i>{{ CONTACT_PHONE }}</li>{% endif %}
+          {% if CONTACT_EMAIL %}<li><i class="bi bi-envelope me-2"></i>{{ CONTACT_EMAIL }}</li>{% endif %}
+          {% if CONTACT_ADDRESS %}<li><i class="bi bi-geo-alt me-2"></i>{{ CONTACT_ADDRESS }}</li>{% endif %}
+        </ul>
+        {% else %}<p class="small mb-0">Official phone, email and office address will be published here once confirmed by the association.</p>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom py-3">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-1">
+      <span>&copy; {% now "Y" %} {{ SITE_NAME }}. Demonstration build.</span>
+      <span><a href="{% url 'core:privacy' %}">Privacy notice</a> &middot; A regional students association platform.</span>
+    </div>
+  </div>
+</footer>

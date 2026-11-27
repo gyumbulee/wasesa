@@ -1,0 +1,4 @@
+<section class="panel-card" aria-labelledby="panel-{{ p.key }}">
+  <div class="panel-head"><h2 id="panel-{{ p.key }}">{{ p.title }}</h2></div>
+  <div class="panel-body">{% include p.template with data=p.data %}</div>
+</section>

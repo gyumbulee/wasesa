@@ -1,0 +1,14 @@
+{% url 'portal:levies' as list_url %}
+<div id="levy-results" aria-live="polite">
+  <p class="small text-secondary mb-2">{{ page.paginator.count }} record{{ page.paginator.count|pluralize }}</p>
+  <div class="panel-card"><div class="table-responsive">
+    <table class="table table-portal table-hover mb-0">
+      <thead><tr><th>Member</th><th>Due</th><th>Received</th><th>Outstanding</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for r in page %}{% include "dashboard/levies/_row.html" %}
+      {% empty %}<tr><td colspan="6" class="text-center text-secondary py-4">No records match your filters.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div></div>
+  {% include "dashboard/_pager.html" with target="#levy-results" %}
+</div>

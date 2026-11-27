@@ -1,0 +1,8 @@
+{% for i in data.items %}
+<div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+  <div><a class="fw-semibold text-decoration-none" href="{% url 'portal:tracker_edit' data.area i.pk %}">{{ i.title }}</a>{% if i.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}
+    <div class="small text-secondary">{{ i.category|default:"Uncategorised" }}{% if i.due_date %} &middot; due {{ i.due_date|date:"j M Y" }}{% endif %}</div></div>
+  {% include "dashboard/tracker/_state.html" %}
+</div>
+{% empty %}<p class="text-secondary mb-0">Nothing active right now.</p>{% endfor %}
+<div class="d-flex gap-2 mt-3"><a class="btn btn-sm btn-navy" href="{% url 'portal:tracker_new' data.area %}"><i class="bi bi-plus-lg me-1"></i>New</a><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:tracker' data.area %}">Open tracker{% if data.total > 6 %} ({{ data.total }}){% endif %}</a></div>

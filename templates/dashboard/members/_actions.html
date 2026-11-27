@@ -1,0 +1,13 @@
+<span id="member-actions-{{ m.pk }}" class="d-inline-flex flex-wrap align-items-center gap-1">
+  {% if m.status == "approved" %}<span class="badge text-bg-success">Approved</span>
+  {% elif m.status == "declined" %}<span class="badge text-bg-secondary">Declined</span>
+  {% else %}<span class="badge text-bg-warning">Pending</span>{% endif %}
+  {% if m.status == "pending" %}
+    <button type="button" class="btn btn-sm btn-success" hx-post="{% url 'portal:member_status' m.pk %}" hx-vals='{"status":"approved"}' hx-target="#member-actions-{{ m.pk }}" hx-swap="outerHTML" aria-label="Approve {{ m.full_name }}"><i class="bi bi-check-lg"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-danger" hx-post="{% url 'portal:member_status' m.pk %}" hx-vals='{"status":"declined"}' hx-target="#member-actions-{{ m.pk }}" hx-swap="outerHTML" aria-label="Decline {{ m.full_name }}"><i class="bi bi-x-lg"></i></button>
+  {% elif m.status == "approved" %}
+    <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:member_status' m.pk %}" hx-vals='{"status":"declined"}' hx-target="#member-actions-{{ m.pk }}" hx-swap="outerHTML">Revoke</button>
+  {% else %}
+    <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:member_status' m.pk %}" hx-vals='{"status":"pending"}' hx-target="#member-actions-{{ m.pk }}" hx-swap="outerHTML">Reopen</button>
+  {% endif %}
+</span>

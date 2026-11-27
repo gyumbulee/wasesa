@@ -1,0 +1,8 @@
+{% load humanize %}
+<div class="row g-3">
+  <div class="col-6 col-xl-3"><div class="stat-card"><span class="icon-chip"><i class="bi bi-receipt"></i></span><div><div class="num">&#8358;{{ data.due|floatformat:"0"|intcomma }}</div><div class="lbl">Total due</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><span class="icon-chip"><i class="bi bi-check2-circle"></i></span><div><div class="num">&#8358;{{ data.received|floatformat:"0"|intcomma }}</div><div class="lbl">Received</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><span class="icon-chip"><i class="bi bi-hourglass-split"></i></span><div><div class="num">&#8358;{{ data.outstanding|floatformat:"0"|intcomma }}</div><div class="lbl">Outstanding</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><span class="icon-chip"><i class="bi bi-percent"></i></span><div><div class="num">{{ data.pct }}%</div><div class="lbl">Collected ({{ data.settled }} settled, {{ data.open }} open)</div></div></div></div>
+</div>
+{% if data.sample %}<p class="small mt-2 mb-0">{% include "partials/sample_badge.html" with label="Sample figures" %} Demonstration data only. Records are bookkeeping entries; no payments are processed on this platform.</p>{% endif %}

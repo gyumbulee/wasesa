@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block meta_description %}{{ event.summary }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow=event.get_kind_display title=event.title subtitle=event.summary %}
+<section class="section">
+  <div class="container" style="max-width:860px">
+    <a href="{% url 'events:list' %}{% if not event.is_upcoming %}?tab=past{% endif %}" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> All events</a>
+    <div class="card-w p-4 my-4">
+      <div class="row g-3">
+        <div class="col-md-4"><div class="eyebrow">When</div>{{ event.start|date:"l, j F Y" }}<br><span class="text-secondary">{{ event.start|date:"g:i A" }}{% if event.end %} to {{ event.end|date:"g:i A" }}{% endif %}</span></div>
+        <div class="col-md-4"><div class="eyebrow">Where</div>{{ event.venue|default:"Venue to be confirmed" }}</div>
+        <div class="col-md-4"><div class="eyebrow">Status</div>
+          {% if event.is_upcoming %}<span class="badge text-bg-success rounded-pill">Upcoming</span>{% else %}<span class="badge text-bg-secondary rounded-pill">Past activity</span>{% endif %}
+          {% if event.is_demo %}{% include "partials/sample_badge.html" with label="Sample event" %}{% endif %}
+        </div>
+      </div>
+    </div>
+    {% if event.image %}<img src="{{ event.image.url }}" alt="" class="img-fluid rounded-4 mb-4">{% endif %}
+    <article class="fs-5" style="line-height:1.8">{{ event.description|default:event.summary|linebreaks }}</article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+<h2 class="h3">{{ election.title }}</h2>
+<p class="text-secondary">{{ election.description|default:"Election details will be published here once confirmed by the electoral committee." }}</p>
+<div class="row g-3 my-3">
+  <div class="col-sm-4"><div class="card-w p-3 text-center"><div class="display-font fs-2 text-navy">{{ office_count }}</div><div class="small text-secondary">Offices contested</div></div></div>
+  <div class="col-sm-4"><div class="card-w p-3 text-center"><div class="display-font fs-2 text-navy">{{ candidate_count }}</div><div class="small text-secondary">Cleared candidates</div></div></div>
+  <div class="col-sm-4"><div class="card-w p-3 text-center"><div class="display-font fs-2 text-navy">{{ stage_count }}</div><div class="small text-secondary">Timetable stages</div></div></div>
+</div>
+<div class="alert alert-info d-flex gap-2" role="note"><i class="bi bi-shield-check"></i><div><strong>No online voting.</strong> This platform publishes information and results only. Voting is not conducted here.</div></div>
+<div class="row g-3 mt-1">
+  {% for key, label, icon in tabs %}{% if key != "overview" %}
+  <div class="col-6 col-md-4"><a class="card-w quick-link py-3" href="{% url 'elcom:tab' key %}" hx-get="{% url 'elcom:tab' key %}" hx-target="#elcom-block" hx-swap="outerHTML" hx-push-url="true"><span class="icon-chip"><i class="bi {{ icon }}"></i></span><h5 class="mt-2 mb-0">{{ label }}</h5></a></div>
+  {% endif %}{% endfor %}
+</div>

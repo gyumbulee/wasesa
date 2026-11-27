@@ -1,0 +1,359 @@
+[
+  {
+    "model": "elections.election",
+    "pk": 1,
+    "fields": {
+      "title": "Sample Election (demonstration)",
+      "slug": "sample-election",
+      "description": "This is a demonstration election used to show how ELCOM information will be presented. It does not describe any real election, committee or result.",
+      "is_current": true,
+      "results_published": true,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.committeemember",
+    "pk": 1,
+    "fields": {
+      "election": 1,
+      "name": "Name to be confirmed",
+      "role": "Chairman",
+      "bio": "",
+      "order": 10,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.committeemember",
+    "pk": 2,
+    "fields": {
+      "election": 1,
+      "name": "Name to be confirmed",
+      "role": "Vice Chairman",
+      "bio": "",
+      "order": 20,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.committeemember",
+    "pk": 3,
+    "fields": {
+      "election": 1,
+      "name": "Name to be confirmed",
+      "role": "Secretary",
+      "bio": "",
+      "order": 30,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.committeemember",
+    "pk": 4,
+    "fields": {
+      "election": 1,
+      "name": "Name to be confirmed",
+      "role": "Member",
+      "bio": "",
+      "order": 40,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.committeemember",
+    "pk": 5,
+    "fields": {
+      "election": 1,
+      "name": "Name to be confirmed",
+      "role": "Member",
+      "bio": "",
+      "order": 50,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.guideline",
+    "pk": 1,
+    "fields": {
+      "title": "Eligibility",
+      "body": "Sample text. Who may vote and who may contest will be set out here from the association's official electoral guidelines.\n\nDemonstration content only. No constitutional provision is implied.",
+      "order": 10,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.guideline",
+    "pk": 2,
+    "fields": {
+      "title": "Nomination",
+      "body": "Sample text. The nomination process and required forms will be described here once supplied.\n\nDemonstration content only. No constitutional provision is implied.",
+      "order": 20,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.guideline",
+    "pk": 3,
+    "fields": {
+      "title": "Screening",
+      "body": "Sample text. The screening process and criteria will be published here from the official guidelines.\n\nDemonstration content only. No constitutional provision is implied.",
+      "order": 30,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.guideline",
+    "pk": 4,
+    "fields": {
+      "title": "Campaign conduct",
+      "body": "Sample text. Rules on campaigning will be published here once confirmed.\n\nDemonstration content only. No constitutional provision is implied.",
+      "order": 40,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.guideline",
+    "pk": 5,
+    "fields": {
+      "title": "Election day",
+      "body": "Sample text. Arrangements for election day will be described here once confirmed.\n\nDemonstration content only. No constitutional provision is implied.",
+      "order": 50,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.guideline",
+    "pk": 6,
+    "fields": {
+      "title": "Results and appeals",
+      "body": "Sample text. How results are declared and how complaints are handled will be described here once confirmed.\n\nDemonstration content only. No constitutional provision is implied.",
+      "order": 60,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.timetableentry",
+    "pk": 1,
+    "fields": {
+      "election": 1,
+      "stage": "nomination",
+      "title": "Nomination period",
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-12",
+      "description": "Sample date, not an official schedule.",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.timetableentry",
+    "pk": 2,
+    "fields": {
+      "election": 1,
+      "stage": "screening",
+      "title": "Screening of nominees",
+      "start_date": "2026-06-15",
+      "end_date": "2026-06-19",
+      "description": "Sample date, not an official schedule.",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.timetableentry",
+    "pk": 3,
+    "fields": {
+      "election": 1,
+      "stage": "campaign",
+      "title": "Campaign period",
+      "start_date": "2026-06-22",
+      "end_date": "2026-07-10",
+      "description": "Sample date, not an official schedule.",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.timetableentry",
+    "pk": 4,
+    "fields": {
+      "election": 1,
+      "stage": "election",
+      "title": "Election day",
+      "start_date": "2026-07-18",
+      "end_date": null,
+      "description": "Sample date, not an official schedule.",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.timetableentry",
+    "pk": 5,
+    "fields": {
+      "election": 1,
+      "stage": "results",
+      "title": "Declaration of results",
+      "start_date": "2026-07-19",
+      "end_date": null,
+      "description": "Sample date, not an official schedule.",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.timetableentry",
+    "pk": 6,
+    "fields": {
+      "election": 1,
+      "stage": "other",
+      "title": "Handover of office",
+      "start_date": "2026-08-01",
+      "end_date": null,
+      "description": "Sample date, not an official schedule.",
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.office",
+    "pk": 1,
+    "fields": {
+      "election": 1,
+      "title": "President",
+      "order": 10
+    }
+  },
+  {
+    "model": "elections.office",
+    "pk": 2,
+    "fields": {
+      "election": 1,
+      "title": "General Secretary",
+      "order": 20
+    }
+  },
+  {
+    "model": "elections.office",
+    "pk": 3,
+    "fields": {
+      "election": 1,
+      "title": "Treasurer",
+      "order": 30
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 1,
+    "fields": {
+      "office": 1,
+      "name": "Sample Candidate 01",
+      "slug": "sample-candidate-01",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 412,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 2,
+    "fields": {
+      "office": 1,
+      "name": "Sample Candidate 02",
+      "slug": "sample-candidate-02",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 356,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 3,
+    "fields": {
+      "office": 1,
+      "name": "Sample Candidate 03",
+      "slug": "sample-candidate-03",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 198,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 4,
+    "fields": {
+      "office": 2,
+      "name": "Sample Candidate 04",
+      "slug": "sample-candidate-04",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 301,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 5,
+    "fields": {
+      "office": 2,
+      "name": "Sample Candidate 05",
+      "slug": "sample-candidate-05",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 420,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 6,
+    "fields": {
+      "office": 3,
+      "name": "Sample Candidate 06",
+      "slug": "sample-candidate-06",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 268,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 7,
+    "fields": {
+      "office": 3,
+      "name": "Sample Candidate 07",
+      "slug": "sample-candidate-07",
+      "institution": "Sample Institution",
+      "programme": "Sample programme",
+      "manifesto": "Sample manifesto text. Real manifestos will be supplied by candidates and published once cleared.",
+      "screening_status": "cleared",
+      "votes": 262,
+      "is_demo": true
+    }
+  },
+  {
+    "model": "elections.candidate",
+    "pk": 8,
+    "fields": {
+      "office": 3,
+      "name": "Sample Candidate 08",
+      "slug": "sample-candidate-08",
+      "institution": "Sample Institution",
+      "programme": "",
+      "manifesto": "",
+      "screening_status": "pending",
+      "votes": null,
+      "is_demo": true
+    }
+  }
+]

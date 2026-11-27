@@ -1,0 +1,12 @@
+{% load humanize %}
+<tr id="levy-row-{{ r.pk }}">
+  <td><div class="fw-semibold">{{ r.member.full_name }}{% if r.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">{{ r.label }}</div></td>
+  <td class="text-nowrap">&#8358;{{ r.amount_due|floatformat:"0"|intcomma }}</td>
+  <td class="text-nowrap">&#8358;{{ r.amount_received|floatformat:"0"|intcomma }}</td>
+  <td class="text-nowrap {% if r.outstanding %}text-danger fw-semibold{% endif %}">&#8358;{{ r.outstanding|floatformat:"0"|intcomma }}</td>
+  <td>{% if r.is_settled %}<span class="badge text-bg-success">Settled</span>{% else %}<span class="badge text-bg-warning">Outstanding</span>{% endif %}</td>
+  <td class="text-end text-nowrap">
+    <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:levy_settle' r.pk %}" hx-target="#levy-row-{{ r.pk }}" hx-swap="outerHTML">{% if r.is_settled %}Reopen{% else %}Mark settled{% endif %}</button>
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'portal:levy_edit' r.pk %}">Edit</a>
+  </td>
+</tr>

@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Candidates and results{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Candidates and results</h1>
+<p class="text-secondary">Screen candidates and record results. Information only: voting is not conducted on this platform.</p>
+{% if election %}
+<div class="panel-card mb-4"><div class="panel-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div><div class="fw-semibold">{{ election.title }}{% if election.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div><div class="small text-secondary">Only cleared candidates appear on the public site.</div></div>
+  {% include "dashboard/elcom/_publish.html" %}
+</div></div>
+{% for office, cands in offices %}
+<div class="panel-card mb-4">
+  <div class="panel-head"><h2>{{ office.title }}</h2></div>
+  <div class="table-responsive"><table class="table table-portal mb-0">
+    <thead><tr><th>Candidate</th><th>Screening</th><th>Votes</th></tr></thead>
+    <tbody>
+    {% for c in cands %}
+      <tr><td><div class="fw-semibold">{{ c.name }}{% if c.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div></td>
+      <td>{% include "dashboard/elcom/_actions.html" %}</td>
+      <td>{% include "dashboard/elcom/_votes.html" %}</td></tr>
+    {% empty %}<tr><td colspan="3" class="text-secondary text-center py-3">No candidates for this office.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% empty %}<div class="placeholder-box">No offices have been set up for this election.</div>{% endfor %}
+<p class="small text-secondary">Offices, committee and timetable are edited in the Django admin under the election record.</p>
+{% else %}<div class="placeholder-box">No election has been set up yet. Create one in the Django admin.</div>{% endif %}
+{% endblock %}

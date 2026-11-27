@@ -1,0 +1,16 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Ledger{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div><h1 class="h3 mb-1">Ledger</h1><p class="text-secondary mb-0">Income and expenditure records. Bookkeeping only; no payments are processed.</p></div>
+  <a class="btn btn-navy" href="{% url 'portal:ledger_new' %}"><i class="bi bi-plus-lg me-1"></i>New entry</a>
+</div>
+<form action="{% url 'portal:ledger' %}" method="get" class="mb-3" hx-get="{% url 'portal:ledger' %}" hx-target="#ledger-results" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change, keyup changed delay:300ms from:#q, submit">
+  <div class="row g-2">
+    <div class="col-md-6"><label class="visually-hidden" for="q">Search</label><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input class="form-control" type="search" id="q" name="q" value="{{ q }}" placeholder="Search category or description" autocomplete="off"></div></div>
+    <div class="col-md-3"><label class="visually-hidden" for="kind">Type</label><select class="form-select" id="kind" name="kind"><option value="">Income and expenditure</option>{% for v, l in kinds %}<option value="{{ v }}" {% if kind == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  </div>
+  <noscript><button class="btn btn-navy btn-sm mt-2" type="submit">Apply</button></noscript>
+</form>
+{% include "dashboard/ledger/_results.html" %}
+{% endblock %}

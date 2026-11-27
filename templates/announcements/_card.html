@@ -1,0 +1,10 @@
+<a class="card-w text-decoration-none d-flex flex-column p-4" href="{{ a.get_absolute_url }}">
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+    <span class="badge text-bg-primary rounded-pill">{{ a.get_category_display }}</span>
+    {% if a.is_pinned %}<span class="badge text-bg-warning rounded-pill"><i class="bi bi-pin-angle-fill"></i> Pinned</span>{% endif %}
+    {% if a.is_demo %}{% include "partials/sample_badge.html" %}{% endif %}
+  </div>
+  <h3 class="h5 text-navy mb-2">{{ a.title }}</h3>
+  <p class="text-secondary small flex-grow-1 mb-3">{{ a.summary }}</p>
+  <div class="small text-secondary"><i class="bi bi-calendar3 me-1"></i>{{ a.published_at|date:"j M Y" }}</div>
+</a>

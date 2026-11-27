@@ -1,0 +1,14 @@
+<h2 class="h3 mb-3">Electoral Committee</h2>
+<div class="row g-4">
+  {% for m in committee %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card-w text-center p-4">
+      {% if m.photo %}<img src="{{ m.photo.url }}" alt="Photograph of {{ m.name }}" class="rounded-circle mb-3" width="96" height="96" style="object-fit:cover">
+      {% else %}<span class="rounded-circle bg-navy text-gold display-font fs-4 mb-3" style="display:inline-grid;place-items:center;width:96px;height:96px;border:3px solid var(--w-gold)" aria-hidden="true">{{ m.initials }}</span>{% endif %}
+      <h3 class="h6 mb-1">{{ m.name }}</h3>
+      <div class="eyebrow mb-2">{{ m.role }}</div>
+      {% if m.is_demo %}{% include "partials/sample_badge.html" with label="Placeholder" %}{% endif %}
+    </div>
+  </div>
+  {% empty %}<div class="col-12"><div class="placeholder-box">Committee members have not been published yet.</div></div>{% endfor %}
+</div>

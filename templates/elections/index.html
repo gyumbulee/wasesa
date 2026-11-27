@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}ELCOM{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Electoral Committee" title="ELCOM" subtitle="Committee, guidelines, timetable, candidates and results." %}
+<section class="section">
+  <div class="container">
+    {% include "elections/_block.html" %}
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+  // On narrow screens the tab strip scrolls sideways: keep the active tab visible.
+  function revealActiveTab() {
+    var a = document.querySelector('#elcom-block .nav-link.active');
+    if (!a) return;
+    var strip = a.closest('.nav');
+    strip.scrollLeft = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+  }
+  document.addEventListener('DOMContentLoaded', revealActiveTab);
+  window.addEventListener('load', revealActiveTab);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealActiveTab); // text width changes once web fonts load
+  document.body.addEventListener('htmx:afterSwap', revealActiveTab);
+</script>
+{% endblock %}

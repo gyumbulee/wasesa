@@ -1,0 +1,7 @@
+<form id="votes-{{ c.pk }}" class="d-flex align-items-center gap-1" hx-post="{% url 'portal:candidate_votes' c.pk %}" hx-target="#votes-{{ c.pk }}" hx-swap="outerHTML">
+  <label class="visually-hidden" for="votes-input-{{ c.pk }}">Votes for {{ c.name }}</label>
+  <input id="votes-input-{{ c.pk }}" class="form-control form-control-sm" style="width:6.5rem" type="number" min="0" name="votes" value="{{ c.votes|default_if_none:'' }}" placeholder="Votes">
+  <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+  {% if saved %}<i class="bi bi-check-circle-fill text-success" title="Saved"></i>{% endif %}
+  {% if error %}<span class="small text-danger">{{ error }}</span>{% endif %}
+</form>

@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ area_title }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div><a class="small text-decoration-none" href="{% url 'portal:workspace' ws_key %}"><i class="bi bi-arrow-left"></i> Workspace</a>
+    <h1 class="h3 mb-1">{{ area_title }}</h1><p class="text-secondary mb-0">Keep entries free of personal or sensitive details.</p></div>
+  <a class="btn btn-navy" href="{% url 'portal:tracker_new' area %}"><i class="bi bi-plus-lg me-1"></i>New item</a>
+</div>
+<form action="{% url 'portal:tracker' area %}" method="get" class="mb-3" hx-get="{% url 'portal:tracker' area %}" hx-target="#trk-results" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change">
+  <label class="visually-hidden" for="state">Status</label>
+  <select class="form-select" id="state" name="state" style="max-width:220px"><option value="">All statuses</option>{% for v, l in statuses %}<option value="{{ v }}" {% if state == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <noscript><button class="btn btn-navy btn-sm mt-2" type="submit">Apply</button></noscript>
+</form>
+{% include "dashboard/tracker/_results.html" %}
+{% endblock %}

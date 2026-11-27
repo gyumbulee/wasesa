@@ -1,0 +1,6 @@
+<div class="row g-3">
+  {% for c in data.cards %}
+  <div class="col-6 col-xl-3"><div class="stat-card"><span class="icon-chip"><i class="bi {{ c.icon }}"></i></span><div><div class="num">{{ c.value }}</div><div class="lbl">{{ c.label }}</div></div></div></div>
+  {% endfor %}
+</div>
+{% if data.sample %}<p class="small mt-2 mb-0">{% include "partials/sample_badge.html" with label="Sample statistics" %} Figures include demonstration records.</p>{% endif %}

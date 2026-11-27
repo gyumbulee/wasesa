@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Join WASESA{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Membership" title="Register as a member" subtitle="Complete the form and the membership officers will review your details." %}
+<section class="section">
+  <div class="container" style="max-width:760px">
+    <form method="post" novalidate class="card-w p-4 p-md-5">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="row">
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.full_name %}</div>
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.category %}</div>
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.email %}</div>
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.phone %}</div>
+        <div class="col-md-8">{% include "partials/form_field.html" with field=form.institution %}</div>
+        <div class="col-md-4" id="grad-year-row">{% include "partials/form_field.html" with field=form.graduation_year %}</div>
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.programme %}</div>
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.community %}</div>
+      </div>
+      <hr>
+      {% include "partials/form_field.html" with field=form.confirms_indigene %}
+      {% include "partials/form_field.html" with field=form.consent %}
+      {% include "partials/form_field.html" with field=form.website %}
+      <p class="small text-secondary">Your details are used only for membership administration and are not published. Read our <a href="{% url 'core:privacy' %}">privacy notice</a>.</p>
+      <button type="submit" class="btn btn-gold btn-lg w-100">Submit registration</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+  (function () {
+    var cat = document.getElementById('id_category'), row = document.getElementById('grad-year-row');
+    function sync() { row.style.display = cat.value === 'active' ? 'none' : ''; }
+    cat.addEventListener('change', sync); sync();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ ws.label }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+  <span class="icon-chip"><i class="bi {{ ws.icon }}"></i></span>
+  <div><h1 class="h3 mb-0">{{ ws.label }} workspace</h1><div class="text-secondary small">{{ ws.blurb }}</div></div>
+</div>
+<div class="row g-4">
+  {% for p in panels %}
+    {% if p.wide %}<div class="col-12">{% include p.template with data=p.data %}</div>
+    {% else %}<div class="col-lg-6">{% include "dashboard/panels/_wrap.html" %}</div>{% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

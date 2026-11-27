@@ -1,0 +1,7 @@
+{% load humanize %}
+<div class="row g-3">
+  <div class="col-md-4"><div class="stat-card"><span class="icon-chip"><i class="bi bi-arrow-down-circle"></i></span><div><div class="num">&#8358;{{ data.income|floatformat:"0"|intcomma }}</div><div class="lbl">Total income</div></div></div></div>
+  <div class="col-md-4"><div class="stat-card"><span class="icon-chip"><i class="bi bi-arrow-up-circle"></i></span><div><div class="num">&#8358;{{ data.expense|floatformat:"0"|intcomma }}</div><div class="lbl">Total expenditure</div></div></div></div>
+  <div class="col-md-4"><div class="stat-card"><span class="icon-chip"><i class="bi bi-piggy-bank"></i></span><div><div class="num">&#8358;{{ data.balance|floatformat:"0"|intcomma }}</div><div class="lbl">Balance</div></div></div></div>
+</div>
+{% if data.sample %}<p class="small mt-2 mb-0">{% include "partials/sample_badge.html" with label="Sample figures" %} Demonstration data only. These are not the association's real accounts.</p>{% endif %}

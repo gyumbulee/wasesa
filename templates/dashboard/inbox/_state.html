@@ -1,0 +1,4 @@
+<span id="msg-state-{{ m.pk }}" class="d-inline-flex align-items-center gap-2">
+  {% if m.is_read %}<span class="badge text-bg-secondary">Read</span>{% else %}<span class="badge text-bg-warning">Unread</span>{% endif %}
+  <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:message_read' m.pk %}" hx-target="#msg-state-{{ m.pk }}" hx-swap="outerHTML">{% if m.is_read %}Mark unread{% else %}Mark read{% endif %}</button>
+</span>

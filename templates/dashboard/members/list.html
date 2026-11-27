@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Membership records</h1>
+<p class="text-secondary">Search, filter and review registrations. Personal details are visible to officers only.</p>
+<form action="{% url 'portal:members' %}" method="get" class="mb-3" hx-get="{% url 'portal:members' %}" hx-target="#members-results" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change, keyup changed delay:300ms from:#q, submit">
+  <div class="row g-2">
+    <div class="col-md-5"><label class="visually-hidden" for="q">Search members</label><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input class="form-control" type="search" id="q" name="q" value="{{ q }}" placeholder="Search name, email or institution" autocomplete="off"></div></div>
+    <div class="col-6 col-md-3"><label class="visually-hidden" for="category">Category</label><select class="form-select" id="category" name="category"><option value="">All categories</option>{% for v, l in categories %}<option value="{{ v }}" {% if category == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label class="visually-hidden" for="status">Status</label><select class="form-select" id="status" name="status"><option value="">All statuses</option>{% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  </div>
+  <noscript><button class="btn btn-navy btn-sm mt-2" type="submit">Apply</button></noscript>
+</form>
+{% include "dashboard/members/_results.html" %}
+{% endblock %}

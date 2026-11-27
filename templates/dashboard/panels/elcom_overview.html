@@ -1,0 +1,6 @@
+{% if data.election %}
+  <div class="fw-semibold mb-1">{{ data.election.title }}{% if data.election.is_demo %} <span class="badge badge-sample rounded-pill">Sample</span>{% endif %}</div>
+  <p class="small text-secondary">Results are visible on the public ELCOM page only while published.</p>
+  {% include "dashboard/elcom/_publish.html" with election=data.election %}
+  <div class="mt-3"><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:elcom_candidates' %}">Candidates and results</a> <a class="btn btn-sm btn-outline-secondary" href="{% url 'elcom:index' %}">View public page</a></div>
+{% else %}<p class="text-secondary mb-0">No election has been set up yet. Create one in the Django admin.</p>{% endif %}

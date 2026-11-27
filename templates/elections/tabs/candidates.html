@@ -1,0 +1,18 @@
+<h2 class="h3 mb-3">Candidates</h2>
+<p class="small text-secondary">Only candidates cleared by the electoral committee are listed.</p>
+{% for office, cands in offices %}
+  <h3 class="h5 mt-4 mb-3">{{ office.title }}</h3>
+  <div class="row g-4">
+    {% for c in cands %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="card-w text-decoration-none d-block text-center p-4" href="{{ c.get_absolute_url }}">
+        {% if c.photo %}<img src="{{ c.photo.url }}" alt="Photograph of {{ c.name }}" class="rounded-circle mb-3" width="96" height="96" style="object-fit:cover">
+        {% else %}<span class="rounded-circle bg-navy text-gold display-font fs-4 mb-3" style="display:inline-grid;place-items:center;width:96px;height:96px;border:3px solid var(--w-gold)" aria-hidden="true">{{ c.initials }}</span>{% endif %}
+        <h4 class="h6 text-navy mb-1">{{ c.name }}</h4>
+        <div class="small text-secondary mb-2">{{ c.institution|default:"Institution to be confirmed" }}</div>
+        {% if c.is_demo %}{% include "partials/sample_badge.html" with label="Sample candidate" %}{% endif %}
+      </a>
+    </div>
+    {% empty %}<div class="col-12"><div class="placeholder-box">No cleared candidates for this office yet.</div></div>{% endfor %}
+  </div>
+{% empty %}<div class="placeholder-box">Candidates have not been published yet.</div>{% endfor %}

@@ -1,0 +1,4 @@
+<span id="publish-state" class="d-inline-flex align-items-center gap-2">
+  {% if election.results_published %}<span class="badge text-bg-success">Results published</span>{% else %}<span class="badge text-bg-secondary">Results hidden</span>{% endif %}
+  <button type="button" class="btn btn-sm btn-outline-secondary" hx-post="{% url 'portal:election_publish' election.pk %}" hx-target="#publish-state" hx-swap="outerHTML">{% if election.results_published %}Unpublish results{% else %}Publish results{% endif %}</button>
+</span>

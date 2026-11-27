@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Events & Programmes{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Events & Programmes" title="Events & Programmes" subtitle="Meetings, conventions, seminars and past activities." %}
+<section class="section">
+  <div class="container">
+    <form action="{% url 'events:list' %}" method="get" class="mb-4"
+          hx-get="{% url 'events:list' %}" hx-target="#events-results" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7">
+          <div class="d-flex gap-2" role="group" aria-label="Upcoming or past events">
+            <input type="radio" class="btn-check" name="tab" id="tab-upcoming" value="upcoming" {% if tab == "upcoming" %}checked{% endif %}>
+            <label class="btn btn-outline-primary rounded-pill" for="tab-upcoming"><i class="bi bi-calendar-event me-1"></i>Upcoming</label>
+            <input type="radio" class="btn-check" name="tab" id="tab-past" value="past" {% if tab == "past" %}checked{% endif %}>
+            <label class="btn btn-outline-primary rounded-pill" for="tab-past"><i class="bi bi-clock-history me-1"></i>Past activities</label>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <label for="kind" class="visually-hidden">Event type</label>
+          <select class="form-select" id="kind" name="kind">
+            <option value="">All event types</option>
+            {% for value, label in kinds %}<option value="{{ value }}" {% if kind == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      <noscript><button class="btn btn-navy btn-sm mt-2" type="submit">Apply</button></noscript>
+    </form>
+    {% include "events/_results.html" %}
+  </div>
+</section>
+{% endblock %}

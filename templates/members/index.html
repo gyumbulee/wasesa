@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Membership{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with eyebrow="Membership" title="Membership" subtitle="Active students, graduates and alumni of Wase origin." %}
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for c in categories %}
+      <div class="col-md-4">
+        <div class="card-w hoverable p-4 d-flex flex-column">
+          <span class="icon-chip mb-3"><i class="bi {{ c.icon }}"></i></span>
+          <h2 class="h4">{{ c.title }}</h2>
+          <p class="text-secondary flex-grow-1">{{ c.text }}</p>
+          <div class="d-flex align-items-center justify-content-between">
+            <div><span class="display-font fs-2 text-navy">{{ c.count }}</span> <span class="small text-secondary">registered</span></div>
+            <a class="btn btn-navy btn-sm" href="{% url 'membership:join' %}?category={{ c.key }}">Join</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if stats_are_sample %}<p class="mt-3 small">{% include "partials/sample_badge.html" with label="Sample statistics" %} Counts above include demonstration records and are not official membership figures.</p>{% endif %}
+
+    <div class="row g-4 mt-4">
+      <div class="col-lg-7">
+        <h2 class="h3">How to join</h2>
+        <ol class="mt-3 text-secondary">
+          <li class="mb-2">Choose the category that fits you.</li>
+          <li class="mb-2">Complete the short registration form.</li>
+          <li class="mb-2">The membership officers review your details and confirm your registration.</li>
+        </ol>
+        <p class="small text-secondary">Eligibility and any membership requirements will follow the association's constitution once the official document is supplied.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-w p-4 bg-navy-soft text-center">
+          <h3 class="h4">Ready to register?</h3>
+          <p class="text-secondary">It takes about two minutes.</p>
+          <a class="btn btn-gold" href="{% url 'membership:join' %}">Register now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

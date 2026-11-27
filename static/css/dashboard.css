@@ -1,0 +1,42 @@
+/* WASESA admin portal */
+body.portal { background: #f4f6fa; }
+.portal-top { background: var(--w-navy); border-bottom: 3px solid var(--w-gold); height: 56px; position: sticky; top: 0; z-index: 1030; }
+.portal-top .brand { color: #fff; font-family: var(--w-font-head); font-weight: 700; text-decoration: none; letter-spacing: .04em; }
+.portal-shell { display: flex; min-height: calc(100vh - 56px); }
+.portal-main { flex: 1 1 auto; min-width: 0; padding: 1.5rem 1rem 3rem; }
+@media (min-width: 992px) { .portal-main { padding: 2rem 2.25rem 3rem; } }
+.offcanvas-lg.portal-side { --bs-offcanvas-width: 280px; }
+@media (min-width: 992px) {
+  .offcanvas-lg.portal-side { flex: 0 0 260px; background: #fff !important; border-right: 1px solid var(--w-line); position: sticky !important; top: 56px; height: calc(100vh - 56px) !important; overflow-y: auto; }
+}
+.portal-side .side-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--w-muted); font-weight: 600; padding: 1rem 1rem .35rem; }
+.portal-side .side-link { display: flex; align-items: center; gap: .65rem; padding: .55rem 1rem; margin: 0 .5rem; border-radius: 10px; color: var(--w-ink); text-decoration: none; font-size: .93rem; font-weight: 500; }
+.portal-side .side-link:hover { background: var(--w-navy-soft); }
+.portal-side .side-link.active { background: var(--w-navy); color: #fff; }
+.portal-side .side-link.active i { color: var(--w-gold); }
+.portal-side .side-link.disabled { color: #9aa5b8; pointer-events: none; }
+.panel-card { background: #fff; border: 1px solid var(--w-line); border-radius: var(--w-radius); box-shadow: var(--w-shadow); height: 100%; }
+.panel-card .panel-head { padding: .9rem 1.15rem; border-bottom: 1px solid var(--w-line); display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.panel-card .panel-head h2 { font-family: var(--w-font-body); font-size: 1rem; font-weight: 600; margin: 0; }
+.panel-card .panel-body { padding: 1rem 1.15rem; }
+.stat-card { background: #fff; border: 1px solid var(--w-line); border-radius: var(--w-radius); padding: 1.1rem 1.2rem; box-shadow: var(--w-shadow); display: flex; gap: 1rem; align-items: center; height: 100%; }
+.stat-card .num { font-family: var(--w-font-head); font-size: 1.9rem; font-weight: 700; color: var(--w-navy); line-height: 1; }
+.stat-card .lbl { font-size: .82rem; color: var(--w-muted); }
+.bar-track { height: 10px; background: var(--w-navy-soft); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--w-navy-2), var(--w-gold)); border-radius: 99px; }
+.table-portal th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--w-muted); font-weight: 600; white-space: nowrap; }
+.table-portal td { vertical-align: middle; }
+.feed-item { display: flex; gap: .75rem; padding: .55rem 0; border-bottom: 1px dashed var(--w-line); font-size: .9rem; }
+.feed-item:last-child { border-bottom: 0; }
+.feed-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--w-gold); margin-top: .5rem; flex: 0 0 9px; }
+.ws-card { display: block; background: #fff; border: 1px solid var(--w-line); border-radius: var(--w-radius); padding: 1.1rem; text-decoration: none; color: inherit; height: 100%; transition: transform .2s, border-color .2s; }
+a.ws-card:hover { transform: translateY(-3px); border-color: var(--w-gold); }
+.ws-card.disabled { opacity: .6; }
+.stat-card > div { min-width: 0; }
+.stat-card .num, .stat-card .lbl { overflow-wrap: break-word; }
+.portal-top .brand { white-space: nowrap; }
+.portal-top .btn { white-space: nowrap; }
+@media (max-width: 575.98px) {
+  .stat-card { padding: .9rem 1rem; }
+  .stat-card .icon-chip { display: none; }
+}
